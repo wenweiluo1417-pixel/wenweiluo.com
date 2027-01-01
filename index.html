@@ -241,6 +241,12 @@ img, video { max-width: 100%; height: auto; }
       white-space: normal;
       overflow: visible;
     }
+    .pub-title-zh {
+      display: inline;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-weight: 500;
+      font-size: 0.94em;
+    }
     .copy-btn, .doi-link {
       background: none;
       border: 0;
@@ -689,6 +695,50 @@ img, video { max-width: 100%; height: auto; }
       }
     ];
 
+    const pubTitleTranslations = {
+      "Are Chinese Preschoolers Ready for the AI Era? Evidence from a Large-Scale National Study in China": "中国学前儿童为人工智能时代做好准备了吗？——来自中国大规模全国研究的证据",
+      "Safety, Identity, Attitude, Cognition, and Capability: The 'SIACC' Framework of Early Childhood AI Literacy": "安全、身份、态度、认知与能力：幼儿人工智能素养的 SIACC 框架",
+      "Chinese Model of Digital Leadership in Early Childhood Settings: A Grounded Theory Study": "基于扎根理论的中国幼儿教育的数字领导力模型建构",
+      "The Illusion of Agency: Deconstructing AI's Influence on the Generation of Authentic Agency in Early Childhood": "能动性的错觉：AI如何影响幼儿真实能动性的生成",
+      "Decoding the Generational Digital Divide: Profiles and Predictors of Grandparents' Attitudes Toward Young Children's Technology Use": "解码代际数字鸿沟：祖辈对幼儿技术使用态度的类型与预测因素",
+      "Transformative Digital Agency in Chinese Early Childhood Teachers: A CHAT Perspective": "中国幼儿教师的变革性数字能动性：基于 CHAT 的视角",
+      "Profiling Preschool Teachers' Readiness for AI-Enhanced Professional Development: A Diagnostic Framework Based on Digital Literacy": "学前教师 AI 增强型专业发展就绪度画像：基于数字素养的诊断框架",
+      "“Wear a Helmet and Go Online”: Multi-Stakeholder Perspectives on Cybersafety and Digital Well-Being in Early Childhood Education in China": "“戴上头盔再上网”：中国学前教育中网络安全与数字福祉的多主体视角",
+      "Early Childhood Digital Pedagogy: Multiple Case Studies of Collective Teaching Practices in Shanghai Kindergartens": "幼儿数字教学法：上海幼儿园集体教学实践的多案例研究",
+      "Exploring Technology Integration in Health and Safety Routines in a Shanghai Kindergarten": "上海幼儿园健康与安全常规中的技术整合探究",
+      "Special Issue: Transforming Early Childhood Education with AI and Digital Technologies": "专刊：人工智能与数字技术推动学前教育变革",
+      "AI Literacy in Chinese Preschoolers: Evidence from Scale Validation Study": "中国学前儿童的人工智能素养：来自量表验证研究的证据",
+      "Forms and Functions Innovation: A Scoping Review of Digital and Intelligence Technologies in Early Childhood Education Practice": "形式与功能创新：学前教育实践中数字与智能技术的范围综述",
+      "Innovating Responsibly: Ethical Considerations for AI in Early Childhood Education": "负责任地创新：学前教育中人工智能应用的伦理考量",
+      "Aladdin's Genie or Pandora's Box for Early Childhood Education? Experts Chat on the Roles, Challenges, and Developments of ChatGPT": "学前教育的阿拉丁神灯还是潘多拉魔盒？专家共话 ChatGPT 的作用、挑战与发展",
+      "Digital Transformations in Early Learning: From Touch Interactions to AI Conversations": "数字化转型在儿童早期学习中：从触屏交互到人工智能对话",
+      "Examining Early Childhood Teacher's Technology Integration in Mainland China Through a Sociocultural Lens": "社会文化视角下中国大陆幼儿教师的技术整合研究",
+      "Digital Technologies and Early Childhood in China: Policy and Practice": "中国的数字技术与幼儿教育：政策与实践",
+      "Early Childhood Digital Pedagogy: A Scoping Review of Its Practices, Profiles, and Predictors": "幼儿数字教学法：实践、特征与预测因素的范围综述",
+      "Evaluating the Metropolitan Public Health Preparedness for Pandemics Using Entropy-TOPSIS-IF": "基于 Entropy-TOPSIS-IF 模型的大都市大流行公共卫生防范能力评估",
+      "A Social Media Analysis of the Experiences of Chinese Early Childhood Educators and Families with Young Children During COVID-19": "新冠肺炎疫情期间中国幼儿教育工作者与幼儿家庭的经历：一项社交媒体分析",
+      "Digital Financial Literacy of Young Chinese Children in Shanghai: A Mixed Method Study": "上海幼儿的数字金融素养：一项混合方法研究",
+      "An Exploration of Robot Programming as a Foundation for Spatial Reasoning and Computational Thinking in Preschoolers' Guided Play": "幼儿指导性游戏中机器人编程对空间推理与计算思维的奠基作用",
+      "Chinese Private Preschool Teachers' Teaching Readiness and Teacher–Child Relationships: The Chain Mediation Effects of Motivation to Teach and Self-Efficacy": "中国民办幼儿园教师的教学准备度与师幼关系：教学动机与自我效能感的链式中介作用",
+      "Intelligence Augmentation in Early Childhood Education: A Multimodal Creative Inquiry Approach": "学前教育中的智能增强：一种多模态创造性探究方法",
+      "Special Issue: Artificial Intelligence in Early Childhood Education": "专刊：学前教育中的人工智能",
+      "Bi-directional Emotional Contagion: An Analysis of Chinese Parents' Social Media Data": "双向情绪感染：基于中国家长社交媒体数据的分析",
+      "An Exploration of Early Childhood Teachers' Technology, Pedagogy, and Content Knowledge (TPACK) in Mainland China": "中国地区幼儿教师技术、教学法与内容知识（TPACK）的探索",
+      "Enhancing Preschool–Home Collaboration: Lessons from Virtual Home Visit Experiences During the COVID-19 Outbreak in China": "加强家园合作：中国新型冠状病毒疫情期间虚拟家访的经验启示",
+      "Association of Parental Screen Addiction with Young Children's Screen Addiction: A Chain-Mediating Model": "家长屏幕成瘾与幼儿屏幕成瘾的关联：一个链式中介模型",
+      "Special Issue: Narrowing the Digital Divide in Early Childhood: Technological Advances and Curriculum Reforms": "专刊：缩小幼儿时期的数字鸿沟——技术进步与课程改革",
+      "Are Early Childhood Teachers Ready for Digital Transformation of Instruction in Mainland China? A Systematic Literature Review": "中国大陆幼儿教师是否已为教学数字化转型做好准备？一项系统文献综述",
+      "Young Chinese Children's Remote Peer Interactions and Social Competence Development During the COVID-19 Pandemic": "新冠肺炎疫情期间中国幼儿的远程同伴互动与社会能力发展",
+      "Between the Folds: Reconceptualizing the Current State of Early Childhood Technology Development in China": "褶皱之间：重新认识中国幼儿教育技术发展的现状",
+      "Integration of Digital Technology into an Early Childhood Teacher Preparation Program in China": "中国幼儿教师培养计划中的数字技术整合"
+    };
+    function renderPubTitle(p, t, zh) {
+      if (!zh) return p.titleEn || p.title;
+      if (p.titleEn) return p.title;
+      const translation = pubTitleTranslations[p.title];
+      return p.title + (translation ? '<span class="pub-title-zh" lang="zh-CN" style="color:' + t.body + ';">（' + translation + '）</span>' : '');
+    }
+
     function renderHeader(t, zh) {
       const navItems = zh
         ? [
@@ -898,7 +948,7 @@ img, video { max-width: 100%; height: auto; }
                     <span class="text-xs font-mono font-semibold" style="color:${t.muted};">${pub.year}</span>
                   </div>
                   <h3 class="font-editorial text-base sm:text-lg font-bold leading-snug" style="color:${t.ink};">
-                    ${pub.title}
+                    ${renderPubTitle(pub, t, zh)}
                   </h3>
                   <div class="text-xs sm:text-sm mt-1" style="color:${t.body};">
                     ${pub.authors} · <em>${pub.venue}</em>
@@ -941,7 +991,7 @@ img, video { max-width: 100%; height: auto; }
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="text-sm font-semibold leading-snug" style="color:${t.ink};">
-                      ${(!zh && p.titleEn) ? p.titleEn : p.title}
+                      ${renderPubTitle(p, t, zh)}
                     </div>
                     <div class="text-xs mt-1" style="color:${t.muted};">
                       ${(!zh && p.authorsEn) ? p.authorsEn : p.authors} · <em>${(!zh && p.venueEn) ? p.venueEn : p.venue}</em>
